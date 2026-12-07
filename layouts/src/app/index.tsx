@@ -1,13 +1,24 @@
-import { Text, View } from "react-native";
+import { AppText } from "@/components/AppText";
+import { Button } from "@/components/Button";
+import { Link, useRouter } from "expo-router";
+import { View } from "react-native";
 
-const Home = () => {
+export default function IndexScreen() {
+    const router = useRouter();
     return (
-        <View className="flex-1 items-center justify-center bg-white">
-            <Text className="text-xl font-bold text-blue-500">
-                Welcome to Nativewind!
-            </Text>
+        <View className="justify-center flex-1 p-4">
+            <AppText center size="heading" bold>
+                Index screen
+            </AppText>
+            <Link href="/second" push asChild>
+                <Button title="Push to /second" />
+            </Link>
+            <Link href="/third" push asChild>
+                <Button title="Push to /third" />
+            </Link>
+            <Link href="/fifth/sixth" push asChild>
+                <Button title="Push to /fifth/sixth" />
+            </Link>
         </View>
     );
-};
-
-export default Home;
+}
